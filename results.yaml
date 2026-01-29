@@ -1,0 +1,33 @@
+##1st snippet output##
+- name: cache_capacity
+  description: The capacity of a cache
+  type: implementation-specific
+  constraints: None specified
+
+- name: cache_organization
+  description: The organization of a cache
+  type: implementation-specific
+  constraints: None specified
+
+- name: cache_block_size
+  description: The size of a cache block
+  type: implementation-specific
+  constraints: Must be uniform throughout the system in the initial set of CMO extensions
+
+- name: cache_block_address_range
+  description: The range of memory locations represented by a cache block
+  type: fixed
+  constraints: Must be contiguous, naturally aligned, and a power-of-two (NAPOT)
+
+- name: cache_discovery_mechanism
+  description: Means provided by the execution environment for software to discover information about caches and cache blocks
+  type: implementation-specific
+  constraints: Must be provided by the execution environment
+
+##2nd snippet output##
+
+- name: csr_accessibility
+  description: Read and write accessibility of CSRs according to privilege level, encoded in upper 4 bits of CSR address (csr[11:8])
+  type: privilege-dependent
+  constraints: Encoded by convention in csr[11:8], with csr[11:10] indicating read/write (00, 01, or 10) or read-only (11), and csr[9:8] encoding the lowest privilege level that can access the CSR
+  
